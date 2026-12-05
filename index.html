@@ -1,23 +1,716 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta name="description" content="Mgraphite Studio — Every Bloom Begins With A Line. Premium graphic design, brand identity, and creative apparel." />
-    <meta name="author" content="Mgraphite Studio" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Mgraphite Studio" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0a'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Georgia, serif' font-size='60' fill='%23f4aaba'%3EM%3C/text%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-    <title>Mgraphite Studio | Every Bloom Begins With A Line</title>
-    <script src="https://widget.cloudinary.com/v2.0/global/all.js" async defer></script>
-  </head>
-  <body class="bg-graphite-950 text-white antialiased selection:bg-sakura-500/30 selection:text-sakura-200">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b0a" />
+  <meta name="description" content="Chess Community — منصة مجتمع الشطرنج التنافسية لتوثيق المباريات، نظام النقاط الموثق، ولوحة المتصدرين المباشرة." />
+  <title>Chess Community | مجتمع الشطرنج التنافسي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1411'/%3E%3Cpath d='M32 10l5 7 9-3-4 11h-20l-4-11 9 3 5-7zm-12 19h24l-2 13H22l-2-13zm-2 17h28v6H18v-6z' fill='%2310b981' stroke='%23d4af37' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-orb bg-orb--emerald"></div>
+    <div class="bg-orb bg-orb--gold"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Community Announcement Banner (Dynamic from chess_settings) -->
+  <div id="announcementBanner" class="announcement-banner hidden" role="status">
+    <div class="container announcement-banner__inner">
+      <span class="announcement-banner__dot"></span>
+      <p id="announcementText" class="announcement-banner__text"></p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <!-- Brand -->
+      <a href="#home" class="brand" data-nav="home" aria-label="Chess Community الرئيسية">
+        <span class="brand__emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#emblemBg)" stroke="url(#emblemBorder)" stroke-width="1.5"/>
+            <path d="M24 9L28.2 14.8L35 12.2L31.8 22H16.2L13 12.2L19.8 14.8L24 9Z" fill="url(#goldGrad)"/>
+            <path d="M16 25H32L30.2 33.5H17.8L16 25Z" fill="url(#emeraldGrad)" opacity="0.92"/>
+            <rect x="14" y="35.5" width="20" height="3.5" rx="1.75" fill="url(#goldGrad)"/>
+            <defs>
+              <linearGradient id="emblemBg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#13221c"/>
+                <stop offset="1" stop-color="#090e0c"/>
+              </linearGradient>
+              <linearGradient id="emblemBorder" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#d4af37" stop-opacity="0.7"/>
+                <stop offset="0.5" stop-color="#10b981" stop-opacity="0.65"/>
+                <stop offset="1" stop-color="#d4af37" stop-opacity="0.3"/>
+              </linearGradient>
+              <linearGradient id="goldGrad" x1="14" y1="9" x2="34" y2="39" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fde68a"/>
+                <stop offset="0.55" stop-color="#d4af37"/>
+                <stop offset="1" stop-color="#b45309"/>
+              </linearGradient>
+              <linearGradient id="emeraldGrad" x1="16" y1="25" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34d399"/>
+                <stop offset="1" stop-color="#059669"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Chess Community</span>
+          <span class="brand__subtitle">دوري النخبة للشطرنج</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#home" class="nav-link is-active" data-nav="home">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>الرئيسية</span>
+        </a>
+        <a href="#players" class="nav-link" data-nav="players">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>اللاعبون</span>
+        </a>
+        <a href="#history" class="nav-link" data-nav="history">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>سجل المباريات</span>
+        </a>
+        <a href="#profile" class="nav-link hidden" id="navProfileLink" data-nav="profile">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>ملفي</span>
+        </a>
+        <a href="#admin" class="nav-link nav-link--admin hidden" id="navAdminLink" data-nav="admin">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>لوحة الإدارة</span>
+          <span class="nav-badge hidden" id="adminDisputeBadge">0</span>
+        </a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="navbar__actions">
+        <!-- Notification Bell -->
+        <div class="notif-wrapper hidden" id="notifWrapper">
+          <button type="button" class="icon-btn" id="notifBellBtn" aria-label="الإشعارات" aria-expanded="false" aria-controls="notifDropdown">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-badge hidden" id="notifBadge">0</span>
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div class="notif-dropdown hidden" id="notifDropdown" role="region" aria-label="مركز الإشعارات">
+            <div class="notif-dropdown__header">
+              <div>
+                <h3>الإشعارات</h3>
+                <p id="notifHeaderSubtitle" class="text-muted text-xs">تحديثات المباريات والتحديات</p>
+              </div>
+              <div class="notif-dropdown__tools">
+                <button type="button" class="btn-text text-xs" id="markAllReadBtn">تحديد الكل كمقروء</button>
+              </div>
+            </div>
+            <div class="notif-push-bar" id="notifPushBar">
+              <div class="notif-push-bar__info">
+                <span class="status-dot" id="pushStatusDot"></span>
+                <span id="pushStatusText" class="text-xs">إشعارات المتصفح</span>
+              </div>
+              <button type="button" class="btn btn--xs btn--ghost" id="enablePushBtn">تفعيل</button>
+            </div>
+            <div class="notif-list" id="notifList">
+              <div class="empty-state empty-state--compact">لا توجد إشعارات حالياً</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auth Controls -->
+        <button type="button" class="btn btn--primary btn--sm auth-signin-btn" id="googleSignInBtn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M21.8 10.2H12v3.9h5.6c-.5 2.5-2.6 4.1-5.6 4.1a6.2 6.2 0 1 1 0-12.4c1.6 0 3 .6 4.1 1.6l2.9-2.9A10.2 10.2 0 1 0 12 22.2c5.9 0 9.9-4.1 9.9-10 0-.7-.1-1.3-.1-2z"/>
+          </svg>
+          <span class="auth-label-full">دخول بحساب Google</span>
+          <span class="auth-label-compact">دخول</span>
+        </button>
+
+        <div class="user-menu hidden" id="userMenu">
+          <button type="button" class="user-pill" id="userMenuToggle" aria-expanded="false">
+            <img src="" alt="" class="avatar avatar--sm" id="navUserAvatar" />
+            <div class="user-pill__meta">
+              <span class="user-pill__name" id="navUserName">لاعب</span>
+              <span class="user-pill__pts" id="navUserPoints">0 نقطة</span>
+            </div>
+            <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="user-dropdown hidden" id="userDropdown">
+            <button type="button" class="user-dropdown__item" data-action="go-my-profile">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>ملفي الشخصي</span>
+            </button>
+            <button type="button" class="user-dropdown__item" data-action="edit-profile">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span>تعديل الملف</span>
+            </button>
+            <button type="button" class="user-dropdown__item hidden" id="dropdownAdminBtn" data-action="go-admin">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>لوحة الإدارة</span>
+            </button>
+            <div class="user-dropdown__divider"></div>
+            <button type="button" class="user-dropdown__item user-dropdown__item--danger" id="signOutBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>تسجيل الخروج</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav hidden" id="mobileNav">
+      <a href="#home" class="mobile-nav__link is-active" data-nav="home">الرئيسية والترتيب</a>
+      <a href="#players" class="mobile-nav__link" data-nav="players">اللاعبون</a>
+      <a href="#history" class="mobile-nav__link" data-nav="history">سجل المباريات</a>
+      <a href="#profile" class="mobile-nav__link hidden" id="mobileProfileLink" data-nav="profile">ملفي الشخصي</a>
+      <a href="#admin" class="mobile-nav__link hidden" id="mobileAdminLink" data-nav="admin">لوحة الإدارة</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="appMain" class="app-main">
+    <!-- Suspension Alert Banner -->
+    <div id="suspendedBanner" class="container hidden">
+      <div class="alert-banner alert-banner--danger">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div>
+          <strong>حسابك معلّق مؤقتاً</strong>
+          <p>لا يمكنك تسجيل مباريات جديدة أو تأكيد نتائج حالياً. تواصل مع مدير المجتمع للمراجعة.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW: HOME (HERO + STATS + PODIUM + LIVE LEADERBOARD)     -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="view is-active">
+      <div class="container">
+        <!-- Pending Action Alert Strip for Logged-in Opponents -->
+        <div id="pendingMatchesStrip" class="pending-strip hidden"></div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+          <div class="hero__content">
+            <div class="hero__badge">
+              <span class="pulse-dot"></span>
+              <span id="seasonBadgeText">الموسم التنافسي النشط • Chess Community</span>
+            </div>
+            <h1 class="hero__title">
+              ساحة النخبة لتوثيق
+              <span class="text-gradient-gold">مباريات الشطرنج</span>
+              وترتيب الأبطال
+            </h1>
+            <p class="hero__desc">
+              منصة تنافسية موثوقة لأعضاء مجتمع الشطرنج: سجّل نتائج مبارياتك بضغطة زر، احصل على تأكيد الخصم الفوري، وارتقِ في جدول الترتيب العام بعدالة وشفافية تامة.
+            </p>
+            <div class="hero__actions">
+              <a href="#players" class="btn btn--primary btn--lg" data-nav="players">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>تحدَّ لاعباً أو سجّل مباراة</span>
+              </a>
+              <button type="button" class="btn btn--outline-gold btn--lg" id="heroScrollLeaderboardBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8m-4-4v4M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H4a2 2 0 0 0 0 4h2m12-4h2a2 2 0 0 1 0 4h-2"/></svg>
+                <span>استعرض جدول المتصدرين</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right Panel: Personal Stats (if signed in) OR Point Rules Card -->
+          <div class="hero__panel" id="heroRightPanel">
+            <!-- Dynamically populated by script.js -->
+          </div>
+        </div>
+
+        <!-- Community Stats Grid -->
+        <div class="stats-grid" id="communityStatsGrid">
+          <article class="stat-card">
+            <div class="stat-card__icon stat-card__icon--emerald">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <span class="stat-card__label">إجمالي اللاعبين</span>
+              <strong class="stat-card__value" id="statTotalPlayers">—</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card__icon stat-card__icon--gold">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <span class="stat-card__label">المباريات المؤكدة</span>
+              <strong class="stat-card__value" id="statConfirmedMatches">—</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card__icon stat-card__icon--amber">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <span class="stat-card__label">بانتظار التأكيد</span>
+              <strong class="stat-card__value" id="statPendingMatches">—</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card__icon stat-card__icon--crown">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h18v2H3v-2zM5 16l-2-9 6 4 3-7 3 7 6-4-2 9H5z"/></svg>
+            </div>
+            <div>
+              <span class="stat-card__label">متصدر الدوري</span>
+              <strong class="stat-card__value stat-card__value--sm" id="statLeaderName">—</strong>
+            </div>
+          </article>
+        </div>
+
+        <!-- Top 3 Podium Section -->
+        <section class="section-block" aria-labelledby="podiumHeading">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">نخبة المنصة</span>
+              <h2 id="podiumHeading" class="section-title">أفضل ثلاثة لاعبين</h2>
+            </div>
+            <div class="scoring-pills" aria-label="نظام النقاط">
+              <span class="scoring-pill scoring-pill--win">الفوز: +2</span>
+              <span class="scoring-pill scoring-pill--draw">التعادل: +1</span>
+              <span class="scoring-pill scoring-pill--loss">الخسارة: 0</span>
+            </div>
+          </div>
+          <div id="podiumContainer" class="podium-grid">
+            <!-- Skeletons on initial load -->
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card skeleton-card--tall"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </section>
+
+        <!-- Main Live Leaderboard Section -->
+        <section class="section-block" id="leaderboardSection" aria-labelledby="leaderboardHeading">
+          <div class="section-header section-header--wrap">
+            <div>
+              <span class="section-eyebrow">تحديث مباشر بالوقت الحقيقي</span>
+              <h2 id="leaderboardHeading" class="section-title">جدول ترتيب اللاعبين</h2>
+            </div>
+            <div class="leaderboard-controls">
+              <div class="search-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="leaderboardSearchInput" placeholder="ابحث بالاسم أو حساب Chess.com..." aria-label="بحث في جدول الترتيب" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--table">
+            <div class="table-responsive" id="leaderboardTableWrap">
+              <table class="leaderboard-table" aria-label="جدول ترتيب لاعبي الشطرنج">
+                <thead>
+                  <tr>
+                    <th class="col-rank">المركز</th>
+                    <th>اللاعب</th>
+                    <th class="col-num">النقاط</th>
+                    <th class="col-num">فوز</th>
+                    <th class="col-num">تعادل</th>
+                    <th class="col-num">خسارة</th>
+                    <th class="col-num">المباريات</th>
+                    <th class="col-actions">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboardTableBody">
+                  <tr><td colspan="8"><div class="skeleton-row"></div></td></tr>
+                  <tr><td colspan="8"><div class="skeleton-row"></div></td></tr>
+                  <tr><td colspan="8"><div class="skeleton-row"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Mobile Cards Fallback -->
+            <div id="leaderboardMobileCards" class="mobile-leaderboard-cards"></div>
+            <div id="leaderboardEmpty" class="empty-state hidden">
+              <svg class="empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <p>لم يتم العثور على لاعبين مطابقين لبحثك.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW: PLAYERS DIRECTORY                                   -->
+    <!-- ========================================================= -->
+    <section id="view-players" class="view">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-eyebrow">أعضاء المجتمع</span>
+            <h1 class="page-title">دليل اللاعبين</h1>
+            <p class="page-subtitle">ابحث عن خصمك، استعرض إحصائياته، أرسل تحدياً أو سجّل نتيجة مباراتك معه.</p>
+          </div>
+          <div class="players-toolbar">
+            <div class="search-box search-box--lg">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="playersSearchInput" placeholder="ابحث عن لاعب بالاسم أو @chess.com..." aria-label="بحث في دليل اللاعبين" />
+            </div>
+            <select id="playersSortSelect" class="select-input" aria-label="ترتيب اللاعبين">
+              <option value="rank">الأعلى نقاطاً</option>
+              <option value="wins">الأكثر انتصارات</option>
+              <option value="matches">الأكثر نشاطاً</option>
+              <option value="newest">الأحدث انضماماً</option>
+            </select>
+          </div>
+        </div>
+        <div id="playersGrid" class="players-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW: MATCH HISTORY                                       -->
+    <!-- ========================================================= -->
+    <section id="view-history" class="view">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-eyebrow">الأرشيف التنافسي</span>
+            <h1 class="page-title">سجل المباريات</h1>
+            <p class="page-subtitle">متابعة دقيقة لجميع المباريات المؤكدة، المعلقة، والمتنازع عليها.</p>
+          </div>
+          <div class="history-scope-switch hidden" id="historyScopeSwitch">
+            <button type="button" class="scope-btn is-active" data-scope="mine">مبارياتي</button>
+            <button type="button" class="scope-btn" data-scope="all">كل المجتمع</button>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="historyFilterPills" role="tablist">
+          <button type="button" class="filter-pill is-active" data-filter="all">الكل</button>
+          <button type="button" class="filter-pill" data-filter="wins">الانتصارات</button>
+          <button type="button" class="filter-pill" data-filter="draws">التعادلات</button>
+          <button type="button" class="filter-pill" data-filter="losses">الخسائر</button>
+          <button type="button" class="filter-pill" data-filter="pending">بانتظار التأكيد</button>
+          <button type="button" class="filter-pill" data-filter="disputed">المتنازع عليها</button>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW: PLAYER PROFILE                                      -->
+    <!-- ========================================================= -->
+    <section id="view-profile" class="view">
+      <div class="container" id="profileContainer">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW: ADMIN DASHBOARD (frihyassine696@gmail.com ONLY)     -->
+    <!-- ========================================================= -->
+    <section id="view-admin" class="view">
+      <div class="container" id="adminContainer">
+        <!-- Dynamically rendered & strictly verified -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <strong>Chess Community</strong>
+        <span>منصة تنافسية مستقلة لتنظيم دوري مجتمع الشطرنج</span>
+      </div>
+      <div class="footer__meta">
+        <span>الترتيب بالنقاط ثم عدد الانتصارات</span>
+        <span class="dot-sep">•</span>
+        <span>الفوز +2 | التعادل +1 | الخسارة 0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODALS                                                    -->
+  <!-- ========================================================= -->
+
+  <!-- 1. Onboarding / Edit Profile Modal -->
+  <div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <h2 id="profileModalTitle">إعداد ملفك في مجتمع الشطرنج</h2>
+          <p id="profileModalSubtitle" class="text-muted text-sm">أكمل بياناتك للانضمام إلى جدول الترتيب وتوثيق المباريات</p>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="closeProfileModalBtn" aria-label="إغلاق">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="profileForm" class="modal__body" novalidate>
+        <div class="avatar-picker">
+          <img src="" alt="معاينة الصورة" id="profileAvatarPreview" class="avatar avatar--xl" />
+          <div class="avatar-picker__options">
+            <label class="form-label">الصورة الرمزية</label>
+            <div class="avatar-presets" id="avatarPresets"></div>
+            <input type="url" id="profilePhotoInput" class="form-input form-input--sm" placeholder="أو أدخل رابط صورة مباشر (اختياري)" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="profileDisplayName" class="form-label">الاسم الكامل أو الاسم المستعار *</label>
+          <input type="text" id="profileDisplayName" class="form-input" required minlength="2" maxlength="50" placeholder="مثال: أحمد بنعلي" />
+          <span class="form-error" id="displayNameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="profileChessUsername" class="form-label">اسم المستخدم في Chess.com *</label>
+          <input type="text" id="profileChessUsername" class="form-input" dir="ltr" required minlength="3" maxlength="30" placeholder="e.g. ahmed_chess99" />
+          <span class="form-hint">يُستخدم للتعريف بك داخل المجتمع فقط (لا يتطلب كلمة مرور Chess.com).</span>
+          <span class="form-error" id="chessUsernameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="profileBio" class="form-label">نبذة قصيرة (اختياري)</label>
+          <input type="text" id="profileBio" class="form-input" maxlength="120" placeholder="مثال: لاعب رابيد وبليتز • الافتتاح المفضل: الصقلي" />
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" id="cancelProfileModalBtn">إلغاء</button>
+          <button type="submit" class="btn btn--primary" id="saveProfileBtn">حفظ ودخول المجتمع</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Report Match Modal ("لعبت له مباراة") -->
+  <div class="modal-backdrop hidden" id="reportMatchModal" role="dialog" aria-modal="true" aria-labelledby="reportMatchTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <h2 id="reportMatchTitle">تسجيل نتيجة مباراة</h2>
+          <p class="text-muted text-sm">تُضاف النقاط فقط بعد موافقة الخصم وتأكيده للنتيجة</p>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="closeReportModalBtn" aria-label="إغلاق">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="opponent-banner" id="reportOpponentBanner"></div>
+
+        <p class="question-label">ما نتيجة مباراتك معه؟</p>
+        <div class="result-choices" role="radiogroup" aria-label="نتيجة المباراة">
+          <button type="button" class="result-choice" data-result="reporter_win">
+            <span class="result-choice__badge result-choice__badge--win">+2 نقطة لك</span>
+            <strong>فزت عليه</strong>
+            <small>أنت +2 • الخصم 0</small>
+          </button>
+          <button type="button" class="result-choice" data-result="draw">
+            <span class="result-choice__badge result-choice__badge--draw">+1 لكل لاعب</span>
+            <strong>تعادلنا</strong>
+            <small>أنت +1 • الخصم +1</small>
+          </button>
+          <button type="button" class="result-choice" data-result="reporter_loss">
+            <span class="result-choice__badge result-choice__badge--loss">+2 للخصم</span>
+            <strong>خسرت أمامه</strong>
+            <small>أنت 0 • الخصم +2</small>
+          </button>
+        </div>
+
+        <!-- Confirmation Summary before Submission -->
+        <div id="reportSummaryBox" class="report-summary hidden">
+          <h4>ملخص التقرير قبل الإرسال</h4>
+          <p id="reportSummaryText"></p>
+          <div class="report-summary__notice">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>ستصل النتيجة إلى خصمك فوراً، ولن يتم احتساب أي نقاط حتى يضغط على "تأكيد النتيجة".</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" id="cancelReportModalBtn">إلغاء</button>
+        <button type="button" class="btn btn--primary" id="submitReportBtn" disabled>إرسال النتيجة للخصم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Challenge Player Modal -->
+  <div class="modal-backdrop hidden" id="challengeModal" role="dialog" aria-modal="true" aria-labelledby="challengeModalTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <h2 id="challengeModalTitle">إرسال تحدٍ داخل المجتمع</h2>
+          <p class="text-muted text-sm">سيصل إشعار فوري للاعب بدعوتك للعب مباراة</p>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="closeChallengeModalBtn" aria-label="إغلاق">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="challengeForm" class="modal__body">
+        <div class="opponent-banner" id="challengeOpponentBanner"></div>
+        <div class="form-group">
+          <label for="challengeTimeControl" class="form-label">نظام اللعب المقترح</label>
+          <select id="challengeTimeControl" class="select-input select-input--full">
+            <option value="رابيد (10+0)">رابيد (10+0)</option>
+            <option value="بليتز (3+2)">بليتز (3+2)</option>
+            <option value="بليتز (5+0)">بليتز (5+0)</option>
+            <option value="كلاسيك (15+10)">كلاسيك (15+10)</option>
+            <option value="مباراة ودية مفتوحة">مباراة ودية مفتوحة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="challengeNote" class="form-label">رسالة التحدي (اختياري)</label>
+          <input type="text" id="challengeNote" class="form-input" maxlength="100" placeholder="مثال: جاهز لمباراة اليوم الساعة 9 مساءً؟" />
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" id="cancelChallengeModalBtn">إلغاء</button>
+          <button type="submit" class="btn btn--gold" id="sendChallengeBtn">إرسال التحدي</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Reject Match Modal -->
+  <div class="modal-backdrop hidden" id="rejectMatchModal" role="dialog" aria-modal="true" aria-labelledby="rejectMatchTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <h2 id="rejectMatchTitle">رفض نتيجة المباراة</h2>
+          <p class="text-muted text-sm">سيتم تحويل المباراة إلى حالة "متنازع عليها" وإبلاغ مدير المجتمع</p>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="closeRejectModalBtn" aria-label="إغلاق">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="rejectMatchForm" class="modal__body">
+        <div id="rejectMatchSummary" class="opponent-banner"></div>
+        <div class="form-group">
+          <label for="rejectReasonInput" class="form-label">سبب الرفض *</label>
+          <div class="quick-reasons" id="quickRejectReasons">
+            <button type="button" class="chip-btn" data-reason="النتيجة المسجلة غير صحيحة">النتيجة غير صحيحة</button>
+            <button type="button" class="chip-btn" data-reason="لم نلعب هذه المباراة">لم نلعب هذه المباراة</button>
+            <button type="button" class="chip-btn" data-reason="المباراة انتهت بالتعادل">المباراة انتهت بالتعادل</button>
+          </div>
+          <textarea id="rejectReasonInput" class="form-input" rows="3" required minlength="3" maxlength="250" placeholder="اكتب سبب رفض النتيجة بوضوح للمدير..."></textarea>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" id="cancelRejectModalBtn">تراجع</button>
+          <button type="submit" class="btn btn--danger" id="confirmRejectBtn">تأكيد الرفض وفتح نزاع</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Admin Adjust Points Modal -->
+  <div class="modal-backdrop hidden" id="adminPointsModal" role="dialog" aria-modal="true" aria-labelledby="adminPointsTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <h2 id="adminPointsTitle">تعديل نقاط اللاعب (مع سجل تدقيق)</h2>
+          <p class="text-muted text-sm">كل تعديل يُسجل تلقائياً في سجل التدقيق ويُرسل إشعاراً للاعب</p>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="closeAdminPointsBtn" aria-label="إغلاق">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="adminPointsForm" class="modal__body">
+        <div id="adminPointsTargetBanner" class="opponent-banner"></div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="adminPointsDelta" class="form-label">تعديل النقاط (+/-) *</label>
+            <input type="number" id="adminPointsDelta" class="form-input" dir="ltr" required min="-100" max="100" step="1" placeholder="مثال: 2 أو -1" />
+          </div>
+          <div class="form-group">
+            <label for="adminWinsDelta" class="form-label">تعديل الانتصارات (اختياري)</label>
+            <input type="number" id="adminWinsDelta" class="form-input" dir="ltr" value="0" min="-50" max="50" step="1" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="adminDrawsDelta" class="form-label">تعديل التعادلات (اختياري)</label>
+            <input type="number" id="adminDrawsDelta" class="form-input" dir="ltr" value="0" min="-50" max="50" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="adminLossesDelta" class="form-label">تعديل الخسائر (اختياري)</label>
+            <input type="number" id="adminLossesDelta" class="form-input" dir="ltr" value="0" min="-50" max="50" step="1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="adminPointsReason" class="form-label">سبب التعديل الإلزامي *</label>
+          <input type="text" id="adminPointsReason" class="form-input" required minlength="4" maxlength="200" placeholder="مثال: تصحيح نتيجة مباراة الجولة 3 أو خصم مخالفة" />
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" id="cancelAdminPointsBtn">إلغاء</button>
+          <button type="submit" class="btn btn--primary" id="saveAdminPointsBtn">حفظ التعديل وتسجيل الأثر</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Admin Resolve Dispute Modal -->
+  <div class="modal-backdrop hidden" id="adminDisputeModal" role="dialog" aria-modal="true" aria-labelledby="adminDisputeTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <h2 id="adminDisputeTitle">حسم نزاع مباراة</h2>
+          <p class="text-muted text-sm">اتخاذ القرار النهائي وتحديث النقاط والإحصائيات ذرياً</p>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="closeAdminDisputeBtn" aria-label="إغلاق">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="adminDisputeForm" class="modal__body">
+        <div id="adminDisputeSummary" class="report-summary"></div>
+        <div class="form-group">
+          <label for="adminDisputeDecision" class="form-label">القرار النهائي *</label>
+          <select id="adminDisputeDecision" class="select-input select-input--full" required>
+            <option value="approve_reported">اعتماد النتيجة التي بلّغ عنها المرسل</option>
+            <option value="reporter_win">اعتماد فوز المبلّغ (+2 للمبلّغ / 0 للخصم)</option>
+            <option value="draw">اعتماد التعادل (+1 لكل لاعب)</option>
+            <option value="reporter_loss">اعتماد فوز الخصم (0 للمبلّغ / +2 للخصم)</option>
+            <option value="void">إلغاء المباراة نهائياً (بدون نقاط)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="adminDisputeNote" class="form-label">ملاحظة القرار للطرفين *</label>
+          <input type="text" id="adminDisputeNote" class="form-input" required minlength="3" maxlength="200" placeholder="مثال: تم التحقق من النتيجة واعتمادها رسمياً" />
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" id="cancelAdminDisputeBtn">إلغاء</button>
+          <button type="submit" class="btn btn--gold" id="saveAdminDisputeBtn">تنفيذ القرار النهائي</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Generic Confirm Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <h2 id="confirmModalTitle">تأكيد الإجراء</h2>
+        <button type="button" class="icon-btn modal__close" id="closeConfirmModalBtn" aria-label="إغلاق">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p id="confirmModalMessage"></p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" id="confirmModalCancelBtn">إلغاء</button>
+        <button type="button" class="btn btn--primary" id="confirmModalAcceptBtn">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main Application Script (ES Module) -->
+  <script type="module" src="./script.js"></script>
+</body>
 </html>

@@ -1,0 +1,343 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // EXISTING MGRAPHITE STUDIO RULES (PRESERVED VERBATIM — DO NOT MODIFY)
+    // =========================================================================
+
+    // Admin helper — only mgraphitestudio@gmail.com is admin
+    function isAdmin() {
+      return request.auth != null &&
+             request.auth.token.email == 'mgraphitestudio@gmail.com';
+    }
+
+    // PROJECTS — anyone can read published; only admin can write
+    match /projects/{projectId} {
+      allow read: if resource.data.published == true;
+      allow read, write, create, update, delete: if isAdmin();
+    }
+
+    // CATEGORIES — public read, admin write
+    match /categories/{catId} {
+      allow read: if true;
+      allow write, create, update, delete: if isAdmin();
+    }
+
+    // SERVICES — public read, admin write
+    match /services/{svcId} {
+      allow read: if true;
+      allow write, create, update, delete: if isAdmin();
+    }
+
+    // ABOUT — public read, admin write
+    match /about/{docId} {
+      allow read: if true;
+      allow write, create, update, delete: if isAdmin();
+    }
+
+    // HOMEPAGE — public read, admin write
+    match /homepage/{docId} {
+      allow read: if true;
+      allow write, create, update, delete: if isAdmin();
+    }
+
+    // SETTINGS — public read, admin write
+    match /settings/{docId} {
+      allow read: if true;
+      allow write, create, update, delete: if isAdmin();
+    }
+
+    // MESSAGES — anyone can create (contact form), only admin reads
+    match /messages/{msgId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // USERS — users can read/write their own doc; admin reads all
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isAdmin();
+    }
+
+    // ANALYTICS — admin only
+    match /analytics/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // =========================================================================
+    // CHESS COMMUNITY RULES (ISOLATED `chess_*` NAMESPACE)
+    // =========================================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isChessAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email == 'frihyassine696@gmail.com' &&
+             request.auth.token.email_verified == true;
+    }
+
+    function isActiveChessUser(uid) {
+      return exists(/databases/$(database)/documents/chess_users/$(uid)) &&
+             get(/databases/$(database)/documents/chess_users/$(uid)).data.status == 'active';
+    }
+
+    function registrationIsOpen() {
+      return !exists(/databases/$(database)/documents/chess_settings/community) ||
+             get(/databases/$(database)/documents/chess_settings/community).data.registrationOpen != false;
+    }
+
+    function expectedPointsDelta(result, isReporter) {
+      return result == 'draw' ? 1 :
+             (isReporter && result == 'reporter_win') ? 2 :
+             (!isReporter && result == 'reporter_loss') ? 2 : 0;
+    }
+
+    function expectedWinsDelta(result, isReporter) {
+      return ((isReporter && result == 'reporter_win') || (!isReporter && result == 'reporter_loss')) ? 1 : 0;
+    }
+
+    function expectedDrawsDelta(result) {
+      return result == 'draw' ? 1 : 0;
+    }
+
+    function expectedLossesDelta(result, isReporter) {
+      return ((isReporter && result == 'reporter_loss') || (!isReporter && result == 'reporter_win')) ? 1 : 0;
+    }
+
+    function isValidConfirmedStatsUpdateInner(targetUid, matchId) {
+      let beforeMatch = get(/databases/$(database)/documents/chess_matches/$(matchId)).data;
+      let afterMatch = getAfter(/databases/$(database)/documents/chess_matches/$(matchId)).data;
+      let isReporter = targetUid == beforeMatch.reporterUid;
+      let isParticipant = isReporter || targetUid == beforeMatch.opponentUid;
+      let res = beforeMatch.reportedResult;
+
+      return isParticipant &&
+             request.auth.uid == beforeMatch.opponentUid &&
+             beforeMatch.status == 'pending' &&
+             afterMatch.status == 'confirmed' &&
+             request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+               'points', 'wins', 'draws', 'losses', 'totalMatches', 'lastMatchEventId', 'updatedAt'
+             ]) &&
+             request.resource.data.points == resource.data.points + expectedPointsDelta(res, isReporter) &&
+             request.resource.data.wins == resource.data.wins + expectedWinsDelta(res, isReporter) &&
+             request.resource.data.draws == resource.data.draws + expectedDrawsDelta(res) &&
+             request.resource.data.losses == resource.data.losses + expectedLossesDelta(res, isReporter) &&
+             request.resource.data.totalMatches == resource.data.totalMatches + 1;
+    }
+
+    function isValidConfirmedStatsUpdate(targetUid) {
+      return request.resource.data.lastMatchEventId is string &&
+             request.resource.data.lastMatchEventId.size() > 0 &&
+             isValidConfirmedStatsUpdateInner(targetUid, request.resource.data.lastMatchEventId);
+    }
+
+    // CHESS_USERS — public leaderboard read; self profile create/edit (never stats);
+    // atomic opponent confirmation updates exact stats; admin full control with audit log on points changes.
+    match /chess_users/{userId} {
+      allow read: if true;
+
+      allow create: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       registrationIsOpen() &&
+                       request.resource.data.uid == userId &&
+                       request.resource.data.points == 0 &&
+                       request.resource.data.wins == 0 &&
+                       request.resource.data.draws == 0 &&
+                       request.resource.data.losses == 0 &&
+                       request.resource.data.totalMatches == 0 &&
+                       request.resource.data.status == 'active' &&
+                       request.resource.data.displayName is string &&
+                       request.resource.data.displayName.size() >= 2 &&
+                       request.resource.data.displayName.size() <= 50 &&
+                       request.resource.data.chessUsername is string &&
+                       request.resource.data.chessUsername.size() >= 3 &&
+                       request.resource.data.chessUsername.size() <= 30;
+
+      allow update: if (
+        // 1. Admin update (if points change, an audit log entry must be written in same transaction)
+        isChessAdmin() && (
+          request.resource.data.points == resource.data.points ||
+          (request.resource.data.lastAuditId is string &&
+           existsAfter(/databases/$(database)/documents/chess_audit_logs/$(request.resource.data.lastAuditId)))
+        )
+      ) || (
+        // 2. Self profile edit (cannot alter points, wins, draws, losses, totalMatches, uid, or status)
+        isSignedIn() &&
+        request.auth.uid == userId &&
+        resource.data.status == 'active' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'chessUsername', 'chessUsernameLower', 'photoURL', 'bio', 'fcmTokens', 'updatedAt'
+        ]) &&
+        request.resource.data.displayName is string &&
+        request.resource.data.displayName.size() >= 2 &&
+        request.resource.data.displayName.size() <= 50 &&
+        request.resource.data.chessUsername is string &&
+        request.resource.data.chessUsername.size() >= 3 &&
+        request.resource.data.chessUsername.size() <= 30
+      ) || (
+        // 3. Atomic match confirmation triggered by the opponent
+        isSignedIn() &&
+        isActiveChessUser(request.auth.uid) &&
+        resource.data.status == 'active' &&
+        isValidConfirmedStatsUpdate(userId)
+      );
+
+      allow delete: if isChessAdmin();
+    }
+
+    // CHESS_MATCHES — public read for community history & profiles; immutable result once created;
+    // only opponent can confirm or dispute a pending match; confirming requires atomic update of both players.
+    match /chess_matches/{matchId} {
+      allow read: if true;
+
+      allow create: if isSignedIn() &&
+                       isActiveChessUser(request.auth.uid) &&
+                       request.resource.data.reporterUid == request.auth.uid &&
+                       request.resource.data.opponentUid is string &&
+                       request.resource.data.opponentUid != request.auth.uid &&
+                       isActiveChessUser(request.resource.data.opponentUid) &&
+                       request.resource.data.reportedResult in ['reporter_win', 'draw', 'reporter_loss'] &&
+                       request.resource.data.status == 'pending' &&
+                       request.resource.data.confirmedAt == null &&
+                       request.resource.data.resolvedBy == null &&
+                       request.resource.data.createdAt == request.time;
+
+      allow update: if isChessAdmin() || (
+        isSignedIn() &&
+        isActiveChessUser(request.auth.uid) &&
+        resource.data.status == 'pending' &&
+        request.auth.uid == resource.data.opponentUid &&
+        request.resource.data.reporterUid == resource.data.reporterUid &&
+        request.resource.data.opponentUid == resource.data.opponentUid &&
+        request.resource.data.reportedResult == resource.data.reportedResult &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          (
+            request.resource.data.status == 'confirmed' &&
+            request.resource.data.resolvedBy == request.auth.uid &&
+            request.resource.data.confirmedAt == request.time &&
+            getAfter(/databases/$(database)/documents/chess_users/$(resource.data.reporterUid)).data.lastMatchEventId == matchId &&
+            getAfter(/databases/$(database)/documents/chess_users/$(resource.data.opponentUid)).data.lastMatchEventId == matchId
+          ) || (
+            request.resource.data.status == 'disputed' &&
+            request.resource.data.resolvedBy == request.auth.uid &&
+            request.resource.data.confirmedAt == null
+          )
+        )
+      );
+
+      allow delete: if isChessAdmin();
+    }
+
+    // CHESS_PENDING_PAIRS — prevents simultaneous duplicate pending matches between the same two players.
+    match /chess_pending_pairs/{pairKey} {
+      allow read: if isSignedIn();
+
+      allow create: if isSignedIn() &&
+                       isActiveChessUser(request.auth.uid) &&
+                       request.resource.data.participants is list &&
+                       request.resource.data.participants.size() == 2 &&
+                       request.auth.uid in request.resource.data.participants &&
+                       request.resource.data.status == 'pending';
+
+      allow update: if isChessAdmin() || (
+        isSignedIn() &&
+        request.auth.uid in resource.data.participants &&
+        request.resource.data.participants == resource.data.participants &&
+        (
+          (resource.data.status == 'pending' && request.resource.data.status == 'closed') ||
+          (resource.data.status == 'closed' && request.resource.data.status == 'pending')
+        )
+      );
+
+      allow delete: if isChessAdmin();
+    }
+
+    // CHESS_NOTIFICATIONS — recipient or admin reads; valid match/challenge participants create; recipient updates read/handled.
+    match /chess_notifications/{notifId} {
+      allow read: if isSignedIn() && (
+        resource.data.recipientUid == request.auth.uid ||
+        (resource.data.targetRole == 'admin' && isChessAdmin())
+      );
+
+      allow create: if isChessAdmin() || (
+        isSignedIn() &&
+        isActiveChessUser(request.auth.uid) &&
+        request.resource.data.senderUid == request.auth.uid &&
+        request.resource.data.isRead == false &&
+        (
+          (
+            request.resource.data.type in ['match_pending', 'match_confirmed', 'match_disputed', 'challenge'] &&
+            request.resource.data.recipientUid is string &&
+            request.resource.data.recipientUid != request.auth.uid
+          ) ||
+          (
+            request.resource.data.type == 'admin_dispute' &&
+            request.resource.data.targetRole == 'admin'
+          )
+        )
+      );
+
+      allow update: if isChessAdmin() || (
+        isSignedIn() &&
+        (
+          resource.data.recipientUid == request.auth.uid ||
+          (resource.data.targetRole == 'admin' && isChessAdmin())
+        ) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'isRead', 'handled', 'actionTaken', 'handledAt'
+        ])
+      );
+
+      allow delete: if isChessAdmin() || (
+        isSignedIn() && resource.data.recipientUid == request.auth.uid
+      );
+    }
+
+    // CHESS_DISPUTES — created when opponent rejects a pending match; resolved only by admin.
+    match /chess_disputes/{disputeId} {
+      allow read: if isChessAdmin() || (
+        isSignedIn() && (
+          resource.data.reporterUid == request.auth.uid ||
+          resource.data.opponentUid == request.auth.uid
+        )
+      );
+
+      allow create: if isSignedIn() &&
+                       isActiveChessUser(request.auth.uid) &&
+                       request.resource.data.opponentUid == request.auth.uid &&
+                       request.resource.data.status == 'open' &&
+                       request.resource.data.matchId is string &&
+                       getAfter(/databases/$(database)/documents/chess_matches/$(request.resource.data.matchId)).data.status == 'disputed';
+
+      allow update, delete: if isChessAdmin();
+    }
+
+    // CHESS_AUDIT_LOGS — immutable audit trail for confirmations, dispute resolutions, and admin point adjustments.
+    match /chess_audit_logs/{logId} {
+      allow read: if isChessAdmin();
+
+      allow create: if (
+        isChessAdmin() &&
+        request.resource.data.actorUid == request.auth.uid
+      ) || (
+        isSignedIn() &&
+        request.resource.data.actorUid == request.auth.uid &&
+        request.resource.data.type == 'match_confirmed' &&
+        request.resource.data.matchId is string &&
+        getAfter(/databases/$(database)/documents/chess_matches/$(request.resource.data.matchId)).data.status == 'confirmed'
+      );
+
+      allow update, delete: if false;
+    }
+
+    // CHESS_SETTINGS — public read for community settings; admin write only.
+    match /chess_settings/{docId} {
+      allow read: if true;
+      allow write: if isChessAdmin();
+    }
+  }
+}

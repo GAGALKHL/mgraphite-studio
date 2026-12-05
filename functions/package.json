@@ -1,0 +1,12 @@
+{
+  "name": "chess-community-functions",
+  "description": "Optional Cloud Functions for Chess Community FCM push delivery (Spark plan compatible without deploying functions)",
+  "engines": {
+    "node": "22"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.5.0",
+    "firebase-functions": "^6.0.1"
+  }
+}
